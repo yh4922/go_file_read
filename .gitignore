@@ -1,0 +1,31 @@
+# Build output
+/bin/
+/data/
+*.exe
+*.exe~
+*.db
+
+# Local environment / secrets
+.env
+local.token
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Go test / coverage
+*.out
+coverage.txt
+
+# Go vendor (not used, but just in case)
+/vendor/
+
+# Tool metadata (not part of the project)
+/.codegraph/
+/.reasonix/
+/.zcode/

@@ -1,0 +1,17 @@
+{
+  "service": "preview-service",
+  "version": "1.0.0",
+  "features": ["markdown", "code", "html", "download", "frp"],
+  "config": {
+    "port": 8099,
+    "default_expire_days": 7,
+    "frp_enabled": false
+  },
+  "stats": {
+    "total_links": 0,
+    "total_proxies": 0,
+    "total_hits": 0
+  },
+  "tags": ["go", "sqlite", "chroma", "goldmark"],
+  "description": "一个把本地文件变成在线预览链接的小服务"
+}

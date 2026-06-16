@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  LaunchAgent for preview-service.
+
+  This file is a TEMPLATE. The installer (scripts/install-macos.sh) copies it to
+  ~/Library/LaunchAgents/com.user.preview-service.plist and rewrites the three
+  placeholders below to absolute paths for the current user:
+
+    {{INSTALL_DIR}}  -> e.g. /Users/you/Applications/preview-service
+    {{LOG_DIR}}      -> e.g. /Users/you/Applications/preview-service/logs
+
+  Behaviour:
+    - RunAtLoad      : start automatically at user login
+    - KeepAlive      : restart if the process exits (crash recovery)
+    - Throttle       : min 10s between restarts (avoids tight crash loops)
+    - StandardOut/Error : separate rotated-ish log files
+    - EnvironmentVariables : you can add/override any .env value here; values set
+      here take precedence over .env (the service's config.Load() reads .env only
+      for unset env vars). Leave at defaults if you manage config via .env.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.user.preview-service</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>{{INSTALL_DIR}}/preview-service</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>{{INSTALL_DIR}}</string>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>KeepAlive</key>
+    <dict>
+        <key>SuccessfulExit</key>
+        <false/>
+    </dict>
+
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+
+    <!-- Optional: uncomment to force-start even if it "already ran" at login -->
+    <!-- <key>EnableTransactions</key><true/> -->
+
+    <key>StandardOutPath</key>
+    <string>{{LOG_DIR}}/preview-service.out.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>{{LOG_DIR}}/preview-service.err.log</string>
+
+    <!-- Environment overrides (take precedence over .env). Adjust as needed. -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>HOME</key>
+        <string>{{HOME}}</string>
+        <key>PATH</key>
+        <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+    </dict>
+</dict>
+</plist>
